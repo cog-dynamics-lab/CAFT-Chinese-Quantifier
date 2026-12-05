@@ -1,0 +1,100 @@
+{
+  "model": "chinese-roberta-wwm-ext (Standard FT, [MASK] head)",
+  "protocol": "10-split, K=10",
+  "acc_mean": 83.46994459629059,
+  "acc_std": 2.6004165388961256,
+  "ece_mean": 0.07593203595481499,
+  "ece_std": 0.03100926136871575,
+  "per_split": [
+    {
+      "split_seed": 42,
+      "test_acc": 87.88706660270691,
+      "test_ece": 0.053590209784837806,
+      "T_star": 0.55,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 43,
+      "test_acc": 83.15118551254272,
+      "test_ece": 0.08431279234493147,
+      "T_star": 0.55,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 44,
+      "test_acc": 79.87249493598938,
+      "test_ece": 0.1216822746320066,
+      "T_star": 0.5,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 45,
+      "test_acc": 84.24407839775085,
+      "test_ece": 0.060379067988886426,
+      "T_star": 0.5,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 46,
+      "test_acc": 78.32422852516174,
+      "test_ece": 0.13206534509721782,
+      "T_star": 0.55,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 47,
+      "test_acc": 85.61019897460938,
+      "test_ece": 0.04827149725351178,
+      "T_star": 0.7000000000000002,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 48,
+      "test_acc": 84.79052782058716,
+      "test_ece": 0.03819774425094897,
+      "T_star": 0.9500000000000004,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 49,
+      "test_acc": 83.33333134651184,
+      "test_ece": 0.09059642496873338,
+      "T_star": 0.55,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 50,
+      "test_acc": 82.87795782089233,
+      "test_ece": 0.04363844794762373,
+      "T_star": 0.8500000000000003,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    },
+    {
+      "split_seed": 51,
+      "test_acc": 84.60837602615356,
+      "test_ece": 0.08658655527945208,
+      "T_star": 0.55,
+      "n_train": 60,
+      "n_val": 60,
+      "n_test": 1098
+    }
+  ]
+}
