@@ -1,0 +1,789 @@
+{
+  "cond": "no_sipar",
+  "seed": 0,
+  "n_te": 130,
+  "acc": 55.384618043899536,
+  "ece": 0.4207430422306061,
+  "per_sample": [
+    {
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0290",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.999854326248169
+    },
+    {
+      "sent_id": "email-enronsent31_01-0070",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9984025359153748
+    },
+    {
+      "sent_id": "email-enronsent05_02-0079",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.7551071047782898
+    },
+    {
+      "sent_id": "answers-20111108110012AAK8Azy_ans-0011",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999277591705322
+    },
+    {
+      "sent_id": "answers-20090605110235AAALlCt_ans-0013",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998447895050049
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0027",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9973812699317932
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_herpesnation_c74170a0fcfdc880_ENG_20051125_075200-0013",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997414946556091
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0021",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9994744658470154
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_civicamerican_22c54c292026bfd2_ENG_20060128_072400-0033",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9981611371040344
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0019",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999291896820068
+    },
+    {
+      "sent_id": "reviews-266676-0002",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998705387115479
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040404101100_ENG_20040404_101100-0007",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997497200965881
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041016151002_ENG_20041016_151002-0035",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998891353607178
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_misc.consumers_a534e32067078b08_ENG_20060116_030800-0134",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9971902966499329
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040823064025_ENG_20040823_064025-0034",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9906574487686157
+    },
+    {
+      "sent_id": "reviews-119026-0001",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9990403056144714
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_GuildWars_086f0f64ab633ab3_ENG_20041111_173500-0040",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998970031738281
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_homeopathyclinic_46a87f7e5ce279d5_ENG_20051107_133800-0004",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9998754262924194
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0109",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9986547231674194
+    },
+    {
+      "sent_id": "email-enronsent10_01-0070",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997788071632385
+    },
+    {
+      "sent_id": "email-enronsent10_01-0002",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9991905093193054
+    },
+    {
+      "sent_id": "reviews-026883-0015",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9997840523719788
+    },
+    {
+      "sent_id": "email-enronsent00_02-0027",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9999176263809204
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041028153019_ENG_20041028_153019-0011",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998934268951416
+    },
+    {
+      "sent_id": "weblog-blogspot.com_thelameduck_20041119192207_ENG_20041119_192207-0011",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.6206996440887451
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041016151002_ENG_20041016_151002-0030",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998757839202881
+    },
+    {
+      "sent_id": "weblog-blogspot.com_floppingaces_20050313182621_ENG_20050313_182621-0010",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9978981018066406
+    },
+    {
+      "sent_id": "answers-20111108085945AAgJhOG_ans-0012",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9999306201934814
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20030911085700_ENG_20030911_085700-0030",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998082518577576
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041016151002_ENG_20041016_151002-0003",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998722076416016
+    },
+    {
+      "sent_id": "reviews-148971-0014",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998970031738281
+    },
+    {
+      "sent_id": "email-enronsent16_01-0039",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9995372295379639
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041016151002_ENG_20041016_151002-0050",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998736381530762
+    },
+    {
+      "sent_id": "reviews-317594-0005",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9810127019882202
+    },
+    {
+      "sent_id": "reviews-358702-0002",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999314546585083
+    },
+    {
+      "sent_id": "answers-20111108084122AAYLqSQ_ans-0003",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.991363525390625
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_magicworld_04c89d43ff4fd6ea_ENG_20050104_152000-0031",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9999159574508667
+    },
+    {
+      "sent_id": "answers-20111106144630AAadR8l_ans-0007",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9507431983947754
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_KatrinaAlliance_5aa2d7f53b76354f_ENG_20051125_134100-0002",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.5177868008613586
+    },
+    {
+      "sent_id": "weblog-blogspot.com_thelameduck_20041119192207_ENG_20041119_192207-0005",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999057054519653
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0033",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997760653495789
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_citiesguide_c6edd53b8aaceb4c_ENG_20051102_022300-0009",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997288584709167
+    },
+    {
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0239",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998989105224609
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0153",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998773336410522
+    },
+    {
+      "sent_id": "reviews-030430-0002",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.8330932855606079
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_IndiaNewsWindow_8945cbef01f41435_ENG_20051113_092500-0002",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9950910806655884
+    },
+    {
+      "sent_id": "answers-20111108075412AA4d7Up_ans-0002",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.5964340567588806
+    },
+    {
+      "sent_id": "reviews-311138-0002",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.8757675886154175
+    },
+    {
+      "sent_id": "email-enronsent16_01-0020",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9960337281227112
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040604210986_ENG_20040604_210986-0032",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9992994070053101
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040604210986_ENG_20040604_210986-0026",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999134540557861
+    },
+    {
+      "sent_id": "reviews-211797-0020",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.999920129776001
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0031",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999008178710938
+    },
+    {
+      "sent_id": "weblog-blogspot.com_tacitusproject_20040715092419_ENG_20040715_092419-0005",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.850314736366272
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0156",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9998606443405151
+    },
+    {
+      "sent_id": "weblog-typepad.com_ripples_20040407125600_ENG_20040407_125600-0016",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9988390803337097
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_civicamerican_22c54c292026bfd2_ENG_20060128_072400-0036",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9998313188552856
+    },
+    {
+      "sent_id": "email-enronsent33_01-0047",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998177886009216
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20030914114200_ENG_20030914_114200-0003",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9995972514152527
+    },
+    {
+      "sent_id": "reviews-292841-0003",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998866319656372
+    },
+    {
+      "sent_id": "answers-20111108105520AA73Axw_ans-0023",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.999941349029541
+    },
+    {
+      "sent_id": "email-enronsent09_02-0035",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999227523803711
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_magicworld_04c89d43ff4fd6ea_ENG_20050104_152000-0023",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.999631404876709
+    },
+    {
+      "sent_id": "answers-20111107082312AAPNaxb_ans-0005",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998960494995117
+    },
+    {
+      "sent_id": "email-enronsent10_01-0084",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997454285621643
+    },
+    {
+      "sent_id": "answers-20111108033619AAb3VQ4_ans-0004",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999306201934814
+    },
+    {
+      "sent_id": "email-enronsent28_01-0037",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9999047517776489
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0044",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.6636442542076111
+    },
+    {
+      "sent_id": "answers-20111108033619AAb3VQ4_ans-0002",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9995434880256653
+    },
+    {
+      "sent_id": "answers-20111108110012AAK8Azy_ans-0031",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999282360076904
+    },
+    {
+      "sent_id": "weblog-blogspot.com_thelameduck_20041119192207_ENG_20041119_192207-0012",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9997206330299377
+    },
+    {
+      "sent_id": "answers-20111107152509AA78ktV_ans-0004",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998989105224609
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0028",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999009370803833
+    },
+    {
+      "sent_id": "reviews-035993-0001",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997667670249939
+    },
+    {
+      "sent_id": "email-enronsent08_01-0015",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.999933123588562
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0152",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9994997978210449
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0001",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9997404217720032
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_0e65f540816d780c_ENG_20041116_124800-0016",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9984105825424194
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_0e65f540816d780c_ENG_20041116_124800-0050",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999134540557861
+    },
+    {
+      "sent_id": "reviews-058274-0003",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998810291290283
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20040929103700_ENG_20040929_103700-0070",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.8251358866691589
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040404101100_ENG_20040404_101100-0001",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9699423909187317
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_GayMarriage_0ccbb50b41a5830b_ENG_20050321_181500-0029",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9995787739753723
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_magicworld_04c89d43ff4fd6ea_ENG_20050104_152000-0084",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9043614268302917
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050210141134_ENG_20050210_141134-0065",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9997382760047913
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0026",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998635053634644
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0018",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9807277917861938
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_misc.consumers_a534e32067078b08_ENG_20060116_030800-0120",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9990624785423279
+    },
+    {
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0018",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9996702671051025
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041028153019_ENG_20041028_153019-0030",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.999869704246521
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0204",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998340606689453
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0028",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.6040499806404114
+    },
+    {
+      "sent_id": "weblog-blogspot.com_aggressivevoicedaily_20060811122000_ENG_20060811_122000-0009",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.8759487271308899
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_0e65f540816d780c_ENG_20041116_124800-0019",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9969268441200256
+    },
+    {
+      "sent_id": "reviews-072067-0002",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9999020099639893
+    },
+    {
+      "sent_id": "weblog-typepad.com_ripples_20040407125600_ENG_20040407_125600-0007",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9999001026153564
+    },
+    {
+      "sent_id": "answers-20111108083754AAEw5Xc_ans-0019",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999237060546875
+    },
+    {
+      "sent_id": "answers-20111108091921AAaLK4e_ans-0019",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9964205026626587
+    },
+    {
+      "sent_id": "reviews-035899-0004",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9975433945655823
+    },
+    {
+      "sent_id": "email-enronsent07_01-0026",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998226761817932
+    },
+    {
+      "sent_id": "reviews-133981-0003",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999157190322876
+    },
+    {
+      "sent_id": "weblog-blogspot.com_healingiraq_20050121235804_ENG_20050121_235804-0041",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998434782028198
+    },
+    {
+      "sent_id": "weblog-typepad.com_ripples_20040407125600_ENG_20040407_125600-0013",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9998408555984497
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_KatrinaAlliance_5aa2d7f53b76354f_ENG_20051125_134100-0004",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998371601104736
+    },
+    {
+      "sent_id": "weblog-juancole.com_juancole_20040404101100_ENG_20040404_101100-0011",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999290704727173
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20041028153019_ENG_20041028_153019-0012",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9992606043815613
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20060924104100_ENG_20060924_104100-0119",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9674125909805298
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_INTPunderground_b2c62e87877e4a22_ENG_20050906_165900-0025",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9967939257621765
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_IndiaNewsWindow_1405662573fa84ed_ENG_20050831_110400-0025",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9852709770202637
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_02c2d614bfbf6b20_ENG_20050223_232900-0054",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998584985733032
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_misc.consumers_a534e32067078b08_ENG_20060116_030800-0073",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.8690464496612549
+    },
+    {
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0272",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9998971223831177
+    },
+    {
+      "sent_id": "answers-20111107155912AAS93e5_ans-0026",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999281167984009
+    },
+    {
+      "sent_id": "answers-20111108090616AAv6fpU_ans-0014",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.5552248954772949
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0169",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.999761164188385
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_misc.consumers_628669ce346c590d_ENG_20040527_065700-0021",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9998713731765747
+    },
+    {
+      "sent_id": "email-enronsent02_01-0015",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9025253057479858
+    },
+    {
+      "sent_id": "answers-20111108071652AA8GAZw_ans-0007",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998557567596436
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_misc.consumers_a534e32067078b08_ENG_20060116_030800-0110",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9840816259384155
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_02c2d614bfbf6b20_ENG_20050223_232900-0050",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9998314380645752
+    },
+    {
+      "sent_id": "email-enronsent08_02-0020",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9996395111083984
+    },
+    {
+      "sent_id": "reviews-354336-0002",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9992120265960693
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_eHolistic_b8e32f451114ecc2_ENG_20051118_192000-0006",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9999290704727173
+    },
+    {
+      "sent_id": "reviews-335815-0002",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9894782900810242
+    },
+    {
+      "sent_id": "weblog-blogspot.com_alaindewitt_20040929103700_ENG_20040929_103700-0031",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9999098777770996
+    },
+    {
+      "sent_id": "reviews-101972-0005",
+      "label": 0,
+      "pred": 1,
+      "conf": 0.9999303817749023
+    },
+    {
+      "sent_id": "weblog-blogspot.com_rigorousintuition_20050518101500_ENG_20050518_101500-0017",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.9997604489326477
+    },
+    {
+      "sent_id": "answers-20111107144339AA0qw5S_ans-0006",
+      "label": 1,
+      "pred": 1,
+      "conf": 0.9989426732063293
+    },
+    {
+      "sent_id": "weblog-blogspot.com_dakbangla_20050311135387_ENG_20050311_135387-0145",
+      "label": 1,
+      "pred": 0,
+      "conf": 0.999901294708252
+    },
+    {
+      "sent_id": "newsgroup-groups.google.com_alt.animals_0e65f540816d780c_ENG_20041116_124800-0044",
+      "label": 0,
+      "pred": 0,
+      "conf": 0.9997841715812683
+    }
+  ]
+}
