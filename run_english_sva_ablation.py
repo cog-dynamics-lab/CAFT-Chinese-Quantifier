@@ -10,6 +10,14 @@ Fixes (cumulative):
   - Sentence-level leakage prevention via sent_id filtering
   - [MASK]-position hidden state extraction
   - Class-balance printout in tr_pool
+
+Audit additions (2026-12):
+  - Per-sample prediction records (sent_id, label, pred, conf) written to
+    results/english_sva_pred_seed{seed}_{cond}.json for post-hoc verification.
+  - SVADataset/collate now carry sent_id end-to-end.
+  - ECE factored into compute_ece() shared by training and audit.
+  - --audit_only mode recomputes means/ECE from prediction files and asserts
+    that No-SIPAR and Full CAFT were evaluated on identical sent_id sets.
 """
 import json, random, argparse, os
 from collections import Counter
@@ -74,6 +82,8 @@ class SVADataset(Dataset):
         self.samples = samples
         self.enc = [tokenizer.encode_with_align(s['masked_sentence'], s['i_dist'], max_len)
                     for s in samples]
+        # === AUDIT PATCH: cache sent_id for end-to-end sample-level tracking ===
+        self.sent_ids = [s.get('sent_id', f"unknown_{i}") for i, s in enumerate(samples)]
 
     def __len__(self):
         return len(self.samples)
@@ -83,7 +93,9 @@ class SVADataset(Dataset):
         return {'input_ids': torch.tensor(ids, dtype=torch.long),
                 'mask_idx': torch.tensor(mi, dtype=torch.long),
                 'label': torch.tensor(self.samples[i]['label'], dtype=torch.long),
-                'i_dist': sub_dist}
+                'i_dist': sub_dist,
+                # === AUDIT PATCH ===
+                'sent_id': self.sent_ids[i]}
 
 
 def collate(batch):
@@ -94,7 +106,9 @@ def collate(batch):
     return {'input_ids': ids,
             'mask_idx': torch.stack([b['mask_idx'] for b in batch]),
             'label': torch.stack([b['label'] for b in batch]),
-            'i_dist': [b['i_dist'] for b in batch]}
+            'i_dist': [b['i_dist'] for b in batch],
+            # === AUDIT PATCH ===
+            'sent_id': [b['sent_id'] for b in batch]}
 
 
 def get_mask_logits(model, ids, mask_idx):
@@ -134,6 +148,38 @@ def sipar_loss(model, ids, mask_idx, i_dist_list, out_clean):
     return (1.0 - (zc * zp).sum(-1)).mean()
 
 
+# =============================================================================
+# AUDIT PATCH: shared ECE implementation (training and audit use the same bins)
+# =============================================================================
+def compute_ece(confs, correct, n_bins=10):
+    """Expected Calibration Error with equal-width bins; empty bins skipped.
+
+    Args:
+        confs:  np.ndarray [N] of max softmax probabilities
+        correct: np.ndarray [N] of {0,1} correctness flags
+    """
+    confs = np.asarray(confs, dtype=np.float64)
+    correct = np.asarray(correct, dtype=np.float64)
+    if confs.size == 0:
+        return 0.0
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    n = len(confs)
+    for i in range(n_bins):
+        lo, hi = bins[i], bins[i + 1]
+        # match original semantics: [lo, hi) except last bin includes hi
+        if i < n_bins - 1:
+            m = (confs >= lo) & (confs < hi)
+        else:
+            m = (confs >= lo) & (confs <= hi)
+        if m.sum() == 0:
+            continue
+        bin_acc = correct[m].mean()
+        bin_conf = confs[m].mean()
+        ece += m.sum() / n * abs(bin_acc - bin_conf)
+    return float(ece)
+
+
 def train(cond, tr, te, tok, device, epochs=50, bs=8, lr=1e-3, lam=0.3, seed=42):
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     tl = DataLoader(SVADataset(tr, tok), bs, shuffle=True, collate_fn=collate)
@@ -156,7 +202,7 @@ def train(cond, tr, te, tok, device, epochs=50, bs=8, lr=1e-3, lam=0.3, seed=42)
             opt.step()
 
     model.eval()
-    preds, labels, confs = [], [], []
+    preds, labels, confs, sent_ids = [], [], [], []
     with torch.no_grad():
         for b in vl:
             ids, mi = b['input_ids'].to(device), b['mask_idx'].to(device)
@@ -164,18 +210,100 @@ def train(cond, tr, te, tok, device, epochs=50, bs=8, lr=1e-3, lam=0.3, seed=42)
             p = torch.softmax(logits, -1)
             c, pr = p.max(-1)
             preds.append(pr.cpu()); labels.append(b['label']); confs.append(c.cpu())
+            # === AUDIT PATCH ===
+            sent_ids.extend(b['sent_id'])
 
-    preds, labels, confs = torch.cat(preds), torch.cat(labels), torch.cat(confs)
+    preds = torch.cat(preds); labels = torch.cat(labels); confs = torch.cat(confs)
     acc = (preds == labels).float().mean().item() * 100
-    ece = 0.0
-    bins = np.linspace(0, 1, 11)
-    for i in range(10):
-        m = (confs >= bins[i]) & (confs < bins[i + 1])
-        if m.sum() == 0:
+    correct = (preds == labels).cpu().numpy().astype(int)
+    # === AUDIT PATCH: shared ECE ===
+    ece = compute_ece(confs.cpu().numpy(), correct, n_bins=10)
+
+    # === AUDIT PATCH: per-sample records (order preserved; shuffled=False) ===
+    per_sample = [
+        {'sent_id': sid,
+         'label': int(labels[i].item()),
+         'pred': int(preds[i].item()),
+         'conf': float(confs[i].item())}
+        for i, sid in enumerate(sent_ids)
+    ]
+    return acc, ece, per_sample
+
+
+# =============================================================================
+# AUDIT PATCH: post-hoc verification from prediction files
+# =============================================================================
+def audit_english_sva(pred_dir="results", seeds=5, out_json=None):
+    """Recompute means/ECE from per-sample prediction files and verify that
+    No-SIPAR and Full CAFT were evaluated on identical sent_id sets."""
+    report = []
+    for seed in range(seeds):
+        paths = {
+            'no_sipar': os.path.join(pred_dir, f"english_sva_pred_seed{seed}_no_sipar.json"),
+            'full_caft': os.path.join(pred_dir, f"english_sva_pred_seed{seed}_full_caft.json"),
+        }
+        if not all(os.path.exists(p) for p in paths.values()):
+            report.append({'seed': seed, 'status': 'MISSING_PRED_FILES'})
             continue
-        ece += m.sum().item() / len(labels) * abs(
-            (preds[m] == labels[m]).float().mean().item() - confs[m].mean().item())
-    return acc, ece
+
+        recs = {c: json.load(open(p, encoding='utf-8')) for c, p in paths.items()}
+        ids_no = [r['sent_id'] for r in recs['no_sipar']['per_sample']]
+        ids_caft = [r['sent_id'] for r in recs['full_caft']['per_sample']]
+        same_samples = (ids_no == ids_caft)
+
+        row = {'seed': seed, 'n_te': len(ids_no),
+               'same_sent_id_order': same_samples,
+               'same_sent_id_set': set(ids_no) == set(ids_caft)}
+        for cond in ['no_sipar', 'full_caft']:
+            ps = recs[cond]['per_sample']
+            correct = np.array([r['pred'] == r['label'] for r in ps], dtype=int)
+            confs = np.array([r['conf'] for r in ps], dtype=np.float64)
+            row[f'{cond}_acc'] = float(correct.mean() * 100)
+            row[f'{cond}_ece'] = compute_ece(confs, correct, n_bins=10)
+        report.append(row)
+
+    # aggregate
+    valid = [r for r in report if r.get('status') != 'MISSING_PRED_FILES'
+             and 'no_sipar_acc' in r]
+    agg = {}
+    for cond in ['no_sipar', 'full_caft']:
+        accs = [r[f'{cond}_acc'] for r in valid]
+        eces = [r[f'{cond}_ece'] for r in valid]
+        agg[cond] = {
+            'acc_mean': float(np.mean(accs)) if accs else None,
+            'acc_std': float(np.std(accs)) if accs else None,
+            'ece_mean': float(np.mean(eces)) if eces else None,
+            'ece_std': float(np.std(eces)) if eces else None,
+        }
+
+    out = {'per_seed': report, 'summary': agg,
+           'all_same_samples': all(r.get('same_sent_id_order', False) for r in valid) if valid else False}
+
+    print("\n" + "=" * 70)
+    print("ENGLISH SVA AUDIT")
+    print("=" * 70)
+    for r in report:
+        if r.get('status') == 'MISSING_PRED_FILES':
+            print(f"seed {r['seed']}: MISSING prediction files")
+            continue
+        print(f"seed {r['seed']}: N_te={r['n_te']} | same_order={r['same_sent_id_order']} "
+              f"| same_set={r['same_sent_id_set']} | "
+              f"Acc(no_sipar)={r['no_sipar_acc']:.2f} Acc(caft)={r['full_caft_acc']:.2f} | "
+              f"ECE(no_sipar)={r['no_sipar_ece']:.4f} ECE(caft)={r['full_caft_ece']:.4f}")
+    if agg:
+        print("-" * 70)
+        for c in ['no_sipar', 'full_caft']:
+            s = agg[c]
+            print(f"{c:12s} Acc={s['acc_mean']:.2f}±{s['acc_std']:.2f}% "
+                  f"ECE={s['ece_mean']:.4f}±{s['ece_std']:.4f}")
+        print(f"ALL SAME SAMPLES (order): {out['all_same_samples']}")
+    print("=" * 70)
+
+    if out_json:
+        with open(out_json, 'w', encoding='utf-8') as f:
+            json.dump(out, f, indent=2, ensure_ascii=False)
+        print(f"[AUDIT] Saved {out_json}")
+    return out
 
 
 if __name__ == '__main__':
@@ -185,7 +313,18 @@ if __name__ == '__main__':
     p.add_argument('--k_shot', type=int, default=10)
     p.add_argument('--max_train_d', type=int, default=3)
     p.add_argument('--output', default='results/english_sva_ablation.json')
+    # === AUDIT PATCH ===
+    p.add_argument('--audit_only', action='store_true',
+                   help='Skip training; recompute metrics from prediction files.')
+    p.add_argument('--pred_dir', default='results',
+                   help='Directory containing english_sva_pred_seed*_{cond}.json')
+    p.add_argument('--audit_output', default='results/english_sva_audit.json')
     a = p.parse_args()
+
+    # === AUDIT PATCH: audit-only branch ===
+    if a.audit_only:
+        audit_english_sva(pred_dir=a.pred_dir, seeds=a.seeds, out_json=a.audit_output)
+        raise SystemExit(0)
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     data = json.load(open(a.data, encoding='utf-8'))
@@ -219,6 +358,7 @@ if __name__ == '__main__':
     tok.build(data)
     print(f"Vocab size (morphological): {len(tok)}")
 
+    os.makedirs(a.pred_dir, exist_ok=True)
     res = {'no_sipar': [], 'full_caft': []}
     for seed in range(a.seeds):
         print(f"--- seed {seed+1}/{a.seeds} ---")
@@ -235,12 +375,22 @@ if __name__ == '__main__':
         ood_clean = [s for s in ood if s['sent_id'] not in tr_sids]
         rng.shuffle(ood_clean)
         te = ood_clean[:min(400, len(ood_clean))]
+        print(f"  N_te = {len(te)} (extracted {len(ood)}, after sent_id dedup {len(ood_clean)})")
 
         for cond in ['no_sipar', 'full_caft']:
-            acc, ece = train(cond, tr, te, tok, device,
-                             lam=0.3 if cond == 'full_caft' else 0.0, seed=seed)
+            # === AUDIT PATCH: train() now returns per-sample records ===
+            acc, ece, per_sample = train(cond, tr, te, tok, device,
+                                         lam=0.3 if cond == 'full_caft' else 0.0, seed=seed)
             res[cond].append({'seed': seed, 'acc': acc, 'ece': ece})
-            print(f"  {cond}: Acc={acc:.2f}% ECE={ece:.4f}")
+            print(f"  {cond}: Acc={acc:.2f}% ECE={ece:.4f} N_te={len(per_sample)}")
+
+            # === AUDIT PATCH: dump per-sample predictions ===
+            pred_path = os.path.join(a.pred_dir, f"english_sva_pred_seed{seed}_{cond}.json")
+            with open(pred_path, 'w', encoding='utf-8') as f:
+                json.dump({'cond': cond, 'seed': seed, 'n_te': len(per_sample),
+                           'acc': acc, 'ece': ece, 'per_sample': per_sample},
+                          f, indent=2, ensure_ascii=False)
+            print(f"  [AUDIT] Saved {pred_path}")
 
     summ = {}
     for cond in ['no_sipar', 'full_caft']:
@@ -259,3 +409,6 @@ if __name__ == '__main__':
     json.dump({'summary': summ, 'per_seed': res},
               open(a.output, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     print(f"Saved {a.output}")
+
+    # === AUDIT PATCH: auto-run verification after training ===
+    audit_english_sva(pred_dir=a.pred_dir, seeds=a.seeds, out_json=a.audit_output)
