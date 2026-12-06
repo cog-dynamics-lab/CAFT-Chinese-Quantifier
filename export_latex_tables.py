@@ -207,7 +207,7 @@ def generate_table1_main_results(
         "\\bottomrule",
         "\\end{tabular}",
         "\\multicolumn{6}{l}{\\footnotesize $^\\dagger$ Best overall accuracy--calibration--stability "
-        "trade-off (100\\% TS convergence, $\\sigma=3.49$).} \\\\",
+        "trade-off (temperature scaling on validation sets, $\\sigma=3.49$).} \\\\",
         "\\caption{Few-shot quantifier resolution performance under extreme data scarcity ($K=10$). "
         "Results are averaged over multiple random splits ($\\text{mean} \\pm \\text{std}$). "
         "Calibrated ECE is evaluated post-hoc using optimal temperature scaling fitted "
